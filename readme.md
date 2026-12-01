@@ -1,7 +1,7 @@
 # 🏫 MySchool — Next-Gen School Portal & AI Assistant
 
 > **Comprehensive Student Information System & AI Assistant**  
-> Built with **React Native (Expo SDK 54)** to seamlessly connect 4 key roles: **Students**, **Parents**, **Teachers**, and **School Administrators (Admin)**. Features realistic Mock Data simulation and **Google Gemini AI API** integration.
+> Built with **React Native (Expo SDK 54)** to seamlessly connect 4 key roles: **Students**, **Parents**, **Teachers**, and **School Administrators (Admin)**. Uses mock data to demonstrate school workflows and AI-assisted screens.
 
 ---
 
@@ -43,18 +43,7 @@ Open your terminal in the project root directory and run:
 npm install
 ```
 
-### 3. Configure Gemini AI API Key
-1. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
-2. Create your `.env` file from `.env.example`:
-   ```bash
-   cp .env.example .env
-   ```
-3. Open `.env` and add your API key:
-   ```env
-   EXPO_PUBLIC_GEMINI_API_KEY="AIzaSy...your-actual-api-key"
-   ```
-
-### 4. Start the Application
+### 3. Start the Application
 ```bash
 npx expo start
 ```
@@ -95,7 +84,7 @@ npx expo start
           │                              │                              │
  ┌────────▼──────────┐         ┌─────────▼─────────┐          ┌─────────▼─────────┐
  │   Mock Database   │         │   AI Integration  │          │   Design System   │
- │ (src/data/mock.js)│         │ (Gemini API Call) │          │(colors/typography)│
+ │ (src/data/mock.js)│         │ (AI demo screens) │          │(colors/typography)│
  └───────────────────┘         └───────────────────┘          └───────────────────┘
 ```
 
@@ -112,8 +101,9 @@ npx expo start
   * **AdminTabs:** Analytics Dashboard, System Management & Users, Profile
 * Modals, forms, and detail views are presented with smooth native slide/fade transitions.
 
-### 3. Google Gemini AI Integration
-* Lightweight HTTP client in `src/services/gemini.js` invoking Google Gemini endpoints.
+### 3. AI Features in the Demo
+* The demo runs without a Gemini key. Live Gemini responses are disabled until the app has a backend that authenticates users and holds the key in a server-side environment variable.
+* Expo bundles public environment variables into the app. If a previous build contained a Gemini key, revoke that key before distributing another build.
 * **AI Student Tutor & Assistant:** Context-aware subject study helper with pre-built quick prompts.
 * **AI Family Advisor:** Provides actionable parenting advice based on student academic trends.
 * **AI Teacher Copilot & Quiz Generator:** Generates structured multiple-choice quiz questions and teaching recommendations.
@@ -159,7 +149,6 @@ npx expo start
 CopyEstudy/
 ├── App.js                     # Root Entry Point (Font Loading & AuthProvider)
 ├── app.json                   # Expo Application Configuration
-├── .env.example               # Template for Environment Variables
 ├── .gitignore                 # Git ignore rules
 ├── assets/                    # Static Assets (Images, Icons, Avatars)
 │   └── avatars/               # Default profile avatars (student, teacher, parent, admin)
@@ -174,7 +163,7 @@ CopyEstudy/
     │   ├── parent/            # Parent Screens (ChildWellness, Payment, Attendance, Homework, etc.)
     │   ├── admin/             # Admin Screens (Dashboard, Users, AuditLog, GPSSettings, etc.)
     │   └── shared/            # Common Screens (EditProfile, ChangePassword, SharedChat)
-    ├── services/              # External Integrations (gemini.js)
+    ├── services/              # Gemini demo boundary (gemini.js)
     └── theme/                 # Design System Tokens (colors, radius, typography)
 ```
 

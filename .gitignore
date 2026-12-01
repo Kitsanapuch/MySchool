@@ -9,10 +9,7 @@ web-build/
 
 # Environment files & Secrets
 .env
-.env*.local
-.env.development
-.env.production
-.env.test
+.env.*
 !.env.example
 
 # Native builds (if using prebuild / bare workflow)
